@@ -136,7 +136,7 @@ export default function Home() {
 
             <div className="hero-visual" data-reveal>
               <span className="hero-ring" aria-hidden="true" />
-              <img className="hero-cutout" src="/images/portrait-cutout.webp" width="900" height="1354" alt="Dr. Neha Rastogi" fetchPriority="high" />
+              <img className="hero-cutout" src="/images/neha-cutout.webp" width="455" height="679" alt="Dr. Neha Rastogi" fetchPriority="high" />
               <div className="float-card float-a">
                 <span className="float-icon"><Icon name="grad" size={20} /></span>
                 <span><strong>MD, DM</strong>AIIMS New Delhi</span>
