@@ -294,6 +294,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .review blockquote { margin: 0; flex: 1; font-size: 15px; }
 .review figcaption { display: flex; align-items: center; gap: 12px; font-size: 13.5px; color: var(--teal); }
 .review figcaption strong { display: block; color: var(--ink); font-size: 15px; }
+.review-note { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 36px; font-size: 15px; font-weight: 500; color: var(--teal); text-align: center; }
+.review-note svg { flex: none; }
 .avatar { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--sky-100); color: var(--blue); }
 
 /* ---------- Articles ---------- */

@@ -342,6 +342,7 @@ export default function Home() {
                 </figure>
               ))}
             </div>
+            <p className="review-note" data-reveal><Icon name="shield" size={18} /> Reviews are shared with the patient's consent.</p>
           </div>
         </section>
 
