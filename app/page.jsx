@@ -122,7 +122,7 @@ export default function Home() {
 
             <div className="hero-visual" data-reveal>
               <span className="hero-ring" aria-hidden="true" />
-              <img className="hero-cutout" src="/images/neha-cutout.webp" width="455" height="679" alt="Dr. Neha Rastogi" fetchPriority="high" />
+              <img className="hero-photo" src="/images/neha-hero.jpg" width="880" height="1220" alt="Dr. Neha Rastogi" fetchPriority="high" />
               <div className="float-card float-a">
                 <span className="float-icon"><Icon name="grad" size={20} /></span>
                 <span><strong>MD, DM</strong>AIIMS New Delhi</span>
@@ -154,7 +154,7 @@ export default function Home() {
         <section className="section" id="about">
           <div className="container about-grid">
             <div className="about-media" data-reveal>
-              <img className="about-main" src="/images/neha-about.jpg" width="640" height="800" alt="Dr. Neha Rastogi in her white coat" loading="lazy" />
+              <img className="about-main" src="/images/neha-about.jpg" width="1024" height="1280" alt="Dr. Neha Rastogi in her white coat" loading="lazy" />
               <img className="about-sub" src="/images/aiims.jpg" width="1800" height="915" alt="AIIMS, New Delhi, where Dr. Neha trained" loading="lazy" />
               <div className="exp-badge"><strong>XX+</strong><span>Years of<br />experience</span></div>
             </div>

@@ -557,3 +557,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 1180px) and (min-width: 961px) {
   .nav a[href='/#about'] { display: none; }
 }
+
+/* Hero photo (not a cutout): the photo's own light background is faded into the hero so it reads frameless. */
+.hero-photo {
+  position: relative; display: block; width: auto; max-width: 100%;
+  height: clamp(360px, calc(100svh - 160px), 620px); aspect-ratio: 880 / 1220; object-fit: cover; object-position: 50% 20%;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 48%, #000 52%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 48%, #000 52%, transparent 100%);
+  animation: rise 1.4s var(--ease) both;
+}
+@media (max-width: 960px) { .hero-photo { width: min(88%, 380px); height: auto; } }
