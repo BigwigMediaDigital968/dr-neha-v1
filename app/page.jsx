@@ -3,6 +3,9 @@ import Icon from '@/components/Icon';
 import Motion from '@/components/Motion';
 import FeverChart from '@/components/FeverChart';
 import AppointmentForm from '@/components/AppointmentForm';
+import Topbar from '@/components/Topbar';
+import Footer from '@/components/Footer';
+import DoctorProfile from '@/components/DoctorProfile';
 import { ADDRESS, BOOK, EMAIL, HOURS, PHONE_DISPLAY, PHONE_TEL, WHATSAPP } from '@/lib/contact';
 
 /* ---------- Content (values with X are placeholders to confirm) ---------- */
@@ -76,15 +79,6 @@ const FAQ = [
   ['Is a consultation for TB or HIV confidential?', 'Always. Every consultation is private, respectful and free of judgement.'],
 ];
 
-const CREDITS = [
-  ['Doctor portrait (stand-in)', 'Pexels', 'https://www.pexels.com/photo/confident-female-doctor-in-clinic-setting-32160039/'],
-  ['Consultation', 'Unsplash', 'https://unsplash.com/photos/MJmsLpeHPfg'],
-  ['Microscope', 'ThisisEngineering, Unsplash', 'https://unsplash.com/photos/bcqDxjddPGk'],
-  ['ICU monitor', 'engin akyurt, Unsplash', 'https://unsplash.com/photos/ZjVb97Pq0Ls'],
-  ['X-ray review', 'National Cancer Institute, Unsplash', 'https://unsplash.com/photos/NzjSwGLhY5U'],
-  ['AIIMS ward block', 'Vishnoi M, CC BY-SA 4.0, Wikimedia Commons', 'https://commons.wikimedia.org/w/index.php?curid=80055206'],
-];
-
 const WA_BOOK = WHATSAPP('Hello Dr. Neha, I would like to book a consultation.');
 
 /* ---------- Page ---------- */
@@ -95,15 +89,7 @@ export default function Home() {
       <Motion />
       <a className="skip" href="#main">Skip to content</a>
 
-      <div className="topbar">
-        <div className="container topbar-inner">
-          <p><Icon name="pin" size={15} /> Infectious Diseases Specialist, Gurugram</p>
-          <p className="topbar-right">
-            <a href={PHONE_TEL}><Icon name="phone" size={15} /> {PHONE_DISPLAY}</a>
-            <a href={`mailto:${EMAIL}`}><Icon name="mail" size={15} /> {EMAIL}</a>
-          </p>
-        </div>
-      </div>
+      <Topbar />
 
       <Header />
 
@@ -194,6 +180,26 @@ export default function Home() {
                 <a href={BOOK} className="btn btn-primary">Book appointment</a>
                 <a href="#" className="btn btn-ghost"><Icon name="linkedin" size={18} /> LinkedIn profile</a>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* KNOW YOUR DOCTOR */}
+        <section className="section profile-band" id="profile">
+          <div className="container">
+            <div className="section-head" data-reveal-group>
+              <div>
+                <p className="kicker" data-reveal>Know your doctor</p>
+                <h2 data-reveal>Academics, career &amp; research</h2>
+              </div>
+              <div className="profile-actions" data-reveal>
+                {/* Link the CV PDF once received, e.g. /docs/dr-neha-rastogi-cv.pdf */}
+                <a href="#" className="btn btn-teal"><Icon name="book" size={18} /> Download CV</a>
+                <a href="#" className="btn btn-light"><Icon name="search" size={18} /> PubMed profile</a>
+              </div>
+            </div>
+            <div data-reveal>
+              <DoctorProfile />
             </div>
           </div>
         </section>
@@ -399,59 +405,9 @@ export default function Home() {
             </div>
           </div>
         </section>
-
-        {/* CONTACT STRIP */}
-        <section className="contact-strip" id="contact" aria-label="Contact">
-          <div className="container contact-grid">
-            <div><span className="round"><Icon name="pin" size={22} /></span><p><strong>Visit the clinic</strong>{ADDRESS}</p></div>
-            <div><span className="round"><Icon name="phone" size={22} /></span><p><strong>Call anytime</strong><a href={PHONE_TEL}>{PHONE_DISPLAY}</a></p></div>
-            <div><span className="round"><Icon name="mail" size={22} /></span><p><strong>Email</strong><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p></div>
-            <div><span className="round"><Icon name="clock" size={22} /></span><p><strong>OPD hours</strong>{HOURS}</p></div>
-          </div>
-        </section>
       </main>
 
-      <footer className="footer">
-        <div className="container footer-grid">
-          <div>
-            <a href="#top" className="logo logo-light">
-              <span className="logo-mark"><Icon name="stethoscope" size={22} /></span>
-              <span className="logo-text">Dr. Neha Rastogi<small>Infectious Diseases Specialist</small></span>
-            </a>
-            <p className="footer-about">MD &amp; DM (Infectious Diseases), AIIMS New Delhi. Expert care for complex infections in Gurugram.</p>
-            <p className="socials">
-              <a href="#" aria-label="LinkedIn"><Icon name="linkedin" size={18} /></a>
-              <a href="#" aria-label="Instagram"><Icon name="instagram" size={18} /></a>
-              <a href="#" aria-label="YouTube"><Icon name="youtube" size={18} /></a>
-            </p>
-          </div>
-          <div>
-            <h4>Quick links</h4>
-            <ul><li><a href="#about">About</a></li><li><a href="#conditions">Conditions</a></li><li><a href="#doctors">For doctors</a></li><li><a href="#faq">FAQ</a></li></ul>
-          </div>
-          <div>
-            <h4>Conditions</h4>
-            <ul><li><a href="#conditions">Prolonged fever</a></li><li><a href="#conditions">Sepsis &amp; ICU</a></li><li><a href="#conditions">TB &amp; HIV</a></li><li><a href="#conditions">Antibiotic resistance</a></li></ul>
-          </div>
-          <div>
-            <h4>Contact</h4>
-            <ul><li>{ADDRESS}</li><li><a href={PHONE_TEL}>{PHONE_DISPLAY}</a></li><li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li></ul>
-          </div>
-        </div>
-        <div className="container footer-bottom">
-          <p>© 2026 Dr. Neha Rastogi. Information on this site is not a substitute for a medical consultation. In an emergency, go to the nearest emergency department.</p>
-          <p className="credits">
-            Photos:{' '}
-            {CREDITS.map(([w, who, url], i) => (
-              <span key={w}><a href={url}>{w}</a> ({who}){i < CREDITS.length - 1 ? ', ' : '.'}</span>
-            ))}
-          </p>
-        </div>
-      </footer>
-
-      <a className="wa-float" href={WA_BOOK} aria-label="Chat on WhatsApp">
-        <Icon name="chat" size={26} />
-      </a>
+      <Footer />
     </>
   );
 }

@@ -3,17 +3,18 @@ import { useEffect, useState } from 'react';
 import Icon from './Icon';
 import { BOOK } from '@/lib/contact';
 
+/* Absolute links so the same header works on every page. */
 const LINKS = [
-  ['About', '#about'],
-  ['Conditions', '#conditions'],
-  ['Fever check', '#fever'],
-  ['For doctors', '#doctors'],
-  ['Reviews', '#reviews'],
-  ['FAQ', '#faq'],
+  ['About', '/#about'],
+  ['Know your doctor', '/#profile'],
+  ['Conditions', '/#conditions'],
+  ['Vaccination', '/adult-vaccination/'],
+  ['For doctors', '/#doctors'],
+  ['FAQ', '/#faq'],
   ['Contact', '#contact'],
 ];
 
-export default function Header() {
+export default function Header({ book = BOOK }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -34,7 +35,7 @@ export default function Header() {
   return (
     <header className={`header${scrolled ? ' is-scrolled' : ''}`}>
       <div className="container header-inner">
-        <a href="#top" className="logo" aria-label="Dr. Neha Rastogi, home">
+        <a href="/" className="logo" aria-label="Dr. Neha Rastogi, home">
           <span className="logo-mark"><Icon name="stethoscope" size={22} /></span>
           <span className="logo-text">
             Dr. Neha Rastogi
@@ -45,9 +46,9 @@ export default function Header() {
           {LINKS.map(([label, href]) => (
             <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>
           ))}
-          <a href={BOOK} className="btn btn-primary nav-mobile-cta">Book appointment</a>
+          <a href={book} className="btn btn-primary nav-mobile-cta">Book appointment</a>
         </nav>
-        <a href={BOOK} className="btn btn-primary btn-sm header-cta">
+        <a href={book} className="btn btn-primary btn-sm header-cta">
           <Icon name="cal" size={18} /> Book appointment
         </a>
         <button

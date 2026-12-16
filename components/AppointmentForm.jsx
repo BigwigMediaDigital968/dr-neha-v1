@@ -9,11 +9,12 @@ const CONCERNS = [
   'Tuberculosis (TB)',
   'HIV care',
   'Antibiotic resistance / second opinion',
+  'Adult vaccination',
   'Other infection',
 ];
 
 /* No backend yet: the form opens WhatsApp with the details filled in. */
-export default function AppointmentForm({ variant = 'light' }) {
+export default function AppointmentForm({ variant = 'light', concern = CONCERNS[0], messageHint }) {
   const [sent, setSent] = useState(false);
 
   function onSubmit(e) {
@@ -43,7 +44,7 @@ export default function AppointmentForm({ variant = 'light' }) {
       <div className="field-row">
         <label>
           <span>Concern</span>
-          <select name="concern" defaultValue={CONCERNS[0]}>
+          <select name="concern" defaultValue={concern}>
             {CONCERNS.map((c) => <option key={c}>{c}</option>)}
           </select>
         </label>
@@ -54,7 +55,15 @@ export default function AppointmentForm({ variant = 'light' }) {
       </div>
       <label>
         <span>Message (optional)</span>
-        <textarea name="message" rows="3" placeholder="How long has the fever or infection lasted? Any reports or medicines so far?" />
+        <textarea name="message" rows="3" placeholder={messageHint || 'How long has the fever or infection lasted? Please do not share reports here; bring them to the visit.'} />
+      </label>
+      {/* DPDP Act 2023: specific, informed consent for one stated purpose, with a link to the full notice. */}
+      <label className="consent">
+        <input type="checkbox" name="consent" required />
+        <span>
+          I agree that the clinic may use my name, phone number and the details above only to arrange this appointment
+          and contact me about it. I can withdraw this at any time. <a href="/privacy/">Privacy notice</a>
+        </span>
       </label>
       <button className="btn btn-primary btn-block" type="submit">Request appointment</button>
       <p className="form-note" aria-live="polite">
