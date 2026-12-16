@@ -154,7 +154,7 @@ export default function Home() {
         <section className="section" id="about">
           <div className="container about-grid">
             <div className="about-media" data-reveal>
-              <img className="about-main" src="/images/portrait.jpg" width="1400" height="2100" alt="Dr. Neha Rastogi in her white coat" loading="lazy" />
+              <img className="about-main" src="/images/neha-about.jpg" width="640" height="800" alt="Dr. Neha Rastogi in her white coat" loading="lazy" />
               <img className="about-sub" src="/images/aiims.jpg" width="1800" height="915" alt="AIIMS, New Delhi, where Dr. Neha trained" loading="lazy" />
               <div className="exp-badge"><strong>XX+</strong><span>Years of<br />experience</span></div>
             </div>

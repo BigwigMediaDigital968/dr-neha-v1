@@ -2,7 +2,6 @@ import Icon from './Icon';
 import { ADDRESS, EMAIL, HOURS, PHONE_DISPLAY, PHONE_TEL, WHATSAPP } from '@/lib/contact';
 
 const CREDITS = [
-  ['Doctor portrait (stand-in)', 'Pexels', 'https://www.pexels.com/photo/confident-female-doctor-in-clinic-setting-32160039/'],
   ['Consultation', 'Unsplash', 'https://unsplash.com/photos/MJmsLpeHPfg'],
   ['Microscope', 'ThisisEngineering, Unsplash', 'https://unsplash.com/photos/bcqDxjddPGk'],
   ['ICU monitor', 'engin akyurt, Unsplash', 'https://unsplash.com/photos/ZjVb97Pq0Ls'],
